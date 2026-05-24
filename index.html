@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Raihan Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#A77F60;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    /* NAVBAR */
+
+    header{
+      position:fixed;
+      width:100%;
+      top:0;
+      left:0;
+      padding:22px 10%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:rgba(114,84,61,0.85);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid rgba(255,255,255,0.08);
+      z-index:1000;
+    }
+
+    .logo{
+      font-size:32px;
+      font-weight:800;
+      color:#FFF6EE;
+      letter-spacing:1px;
+    }
+
+    nav a{
+      color:#f8ede3;
+      text-decoration:none;
+      margin-left:35px;
+      font-weight:500;
+      transition:0.3s;
+      position:relative;
+    }
+
+    nav a::after{
+      content:'';
+      position:absolute;
+      left:0;
+      bottom:-6px;
+      width:0%;
+      height:2px;
+      background:white;
+      transition:0.3s;
+    }
+
+    nav a:hover::after{
+      width:100%;
+    }
+
+    nav a:hover{
+      color:white;
+    }
+
+    section{
+      padding:120px 10%;
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:70px;
+      flex-wrap:wrap;
+    }
+
+    .hero-text{
+      flex:1;
+      min-width:300px;
+    }
+
+    .hero-text h1{
+      font-size:72px;
+      line-height:1.05;
+      margin-bottom:25px;
+      color:#FFF7F0;
+      font-weight:800;
+    }
+
+    .hero-text span{
+      color:#3D2A1F;
+    }
+
+    .hero-text p{
+      color:#f5e7da;
+      font-size:18px;
+      line-height:1.9;
+      margin-bottom:40px;
+      max-width:650px;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:16px 40px;
+      background:#3D2A1F;
+      color:white;
+      border-radius:18px;
+      text-decoration:none;
+      font-weight:600;
+      border:2px solid #3D2A1F;
+      transition:0.35s;
+      box-shadow:0 10px 25px rgba(0,0,0,0.25);
+    }
+
+    .btn:hover{
+      background:transparent;
+      color:#3D2A1F;
+      transform:translateY(-5px);
+    }
+
+    /* FOTO */
+
+    .hero-image{
+      flex:1;
+      display:flex;
+      justify-content:center;
+      min-width:300px;
+    }
+
+    .hero-image img{
+      width:390px;
+      height:500px;
+      object-fit:cover;
+      border-radius:35px;
+      border:5px solid rgba(255,255,255,0.4);
+      box-shadow:
+      0 25px 60px rgba(0,0,0,0.35),
+      0 0 0 12px rgba(255,255,255,0.08);
+      transition:0.4s;
+      display:block;
+    }
+
+    .hero-image img:hover{
+      transform:scale(1.02) rotate(-1deg);
+    }
+
+    /* TITLE */
+
+    .title{
+      text-align:center;
+      font-size:50px;
+      margin-bottom:65px;
+      color:#FFF7F0;
+      font-weight:700;
+    }
+
+    /* GRID */
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+
+    /* CARD */
+
+    .card{
+      background:rgba(74,51,37,0.45);
+      padding:32px;
+      border-radius:30px;
+      backdrop-filter:blur(10px);
+      border:1px solid rgba(255,255,255,0.08);
+      transition:0.35s;
+    }
+
+    .card:hover{
+      transform:translateY(-8px);
+      background:rgba(59,42,33,0.7);
+      box-shadow:0 20px 45px rgba(0,0,0,0.25);
+    }
+
+    .card h3{
+      color:#FFF2E7;
+      margin-bottom:18px;
+      font-size:24px;
+    }
+
+    .card p,
+    .card li{
+      color:#f3e3d5;
+      line-height:1.9;
+      font-size:16px;
+    }
+
+    ul{
+      padding-left:20px;
+    }
+
+    /* GANTENG */
+
+    .ganteng{
+      text-align:center;
+      font-size:55px !important;
+      font-weight:800;
+      color:white;
+      letter-spacing:3px;
+      text-shadow:
+      0 0 10px rgba(255,255,255,0.15),
+      0 0 20px rgba(0,0,0,0.3);
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:#6E513D;
+      text-align:center;
+      padding:35px;
+      color:#f5e7da;
+      border-top:1px solid rgba(255,255,255,0.08);
+    }
+
+    /* MOBILE */
+
+    @media(max-width:768px){
+
+      nav{
+        display:none;
+      }
+
+      .hero{
+        flex-direction:column-reverse;
+        text-align:center;
+      }
+
+      .hero-text h1{
+        font-size:46px;
+      }
+
+      .hero-image img{
+        width:270px;
+        height:350px;
+      }
+
+      .title{
+        font-size:38px;
+      }
+
+      .ganteng{
+        font-size:38px !important;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <header>
+
+    <div class="logo">Raihan.</div>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#achievement">Achievement</a>
+      <a href="#hobby">Hobby</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+  </header>
+
+  <!-- HERO -->
+
+  <section class="hero" id="home">
+
+    <div class="hero-text">
+
+      <h1>
+        Raihan <br>
+        <span>Adzriel Ilham</span>
+      </h1>
+
+      <p>
+        Student at SMA Wardaya who enjoys basketball,
+        gaming, music, movies, books, and learning new things.
+        Passionate about creativity, teamwork, and self-development.
+      </p>
+
+      <a href="#about" class="btn">Explore More</a>
+
+    </div>
+
+    <div class="hero-image">
+
+      <img 
+        src="https://files.catbox.moe/170zwh.jpeg"
+        referrerpolicy="no-referrer"
+        crossorigin="anonymous"
+        alt="Raihan"
+      >
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section id="about">
+
+    <h2 class="title">About Me</h2>
+
+    <div class="grid">
+
+      <div class="card">
+
+        <h3>Personal Information</h3>
+
+        <p><b>Name:</b> Raihan Adzriel Ilham</p>
+        <p><b>Birth Date:</b> 10 February 2010</p>
+        <p><b>Address:</b> Casa Grande Residence, Tower Bella, Unit 2010, Tebet, Jakarta Selatan, Indonesia</p>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Contact</h3>
+
+        <p><b>Phone:</b> +62 878-1002-2010</p>
+        <p><b>Email:</b> Raihanadzriel18@gmail.com</p>
+
+      </div>
+
+      <div class="card">
+
+        <h3>About</h3>
+
+        <p>
+          Saya adalah siswa yang aktif dan memiliki minat besar
+          di bidang olahraga basket, musik, video game,
+          dan pengembangan diri. Saya senang mencoba hal baru
+          dan terus berkembang setiap harinya.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- EDUCATION -->
+
+  <section id="education">
+
+    <h2 class="title">Education</h2>
+
+    <div class="grid">
+
+      <div class="card">
+        <h3>SDI Al Azhar Kelapa Gading</h3>
+        <p>2016 - 2022</p>
+      </div>
+
+      <div class="card">
+        <h3>SMP Labschool Rawamangun</h3>
+        <p>2022 - 2025</p>
+      </div>
+
+      <div class="card">
+        <h3>SMA Wardaya</h3>
+        <p>2025 - Present</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ACHIEVEMENT -->
+
+  <section id="achievement">
+
+    <h2 class="title">Achievements</h2>
+
+    <div class="grid">
+
+      <div class="card">
+        <h3>Drumline Battle</h3>
+        <p>Juara 1 Drumline Battle Piala Raja Hamengku Buwono X</p>
+      </div>
+
+      <div class="card">
+        <h3>IDCC 2022</h3>
+        <p>Juara 3 Indonesia Drum Corps Championship 2022</p>
+      </div>
+
+      <div class="card">
+        <h3>Paris Festival</h3>
+        <p>Grand Prix The Festival Bridges In Paris Les Etoiles de Paris 2023</p>
+      </div>
+
+      <div class="card">
+        <h3>Basketball Competition</h3>
+        <p>Juara 3 Bogor National Basketball Competition 2024</p>
+      </div>
+
+      <div class="card">
+
+        <h3 class="ganteng">Ganteng</h3>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- HOBBIES -->
+
+  <section id="hobby">
+
+    <h2 class="title">Hobbies</h2>
+
+    <div class="grid">
+
+      <div class="card">
+
+        <ul>
+          <li>Bermain Basket</li>
+          <li>Bermain Video Game</li>
+          <li>Mendengarkan Musik</li>
+          <li>Membaca Buku</li>
+          <li>Menonton Film</li>
+          <li>Belajar</li>
+        </ul>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact">
+
+    <h2 class="title">Contact</h2>
+
+    <div class="grid">
+
+      <div class="card">
+        <h3>Phone</h3>
+        <p>+62 878-1002-2010</p>
+      </div>
+
+      <div class="card">
+        <h3>Email</h3>
+        <p>Raihanadzriel18@gmail.com</p>
+      </div>
+
+      <div class="card">
+        <h3>Address</h3>
+        <p>
+          Casa Grande Residence, Tower Bella,
+          Unit 2010, Tebet, Jakarta Selatan, Indonesia
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    © 2026 Raihan Adzriel Ilham — Website Portofolio Orang Ganteng
+
+  </footer>
+
+</body>
+</html>
